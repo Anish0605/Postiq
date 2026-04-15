@@ -6,6 +6,8 @@ import "./firebase";     // initializes Firebase on startup
 import "./gemini";       // validates Gemini API key on startup
 import { aiRouter } from "./ai_router";
 import { sendTelegramMessage } from "./telegram";
+import { log } from "./logger";
+export { log };
 
 const app = express();
 const httpServer = createServer(app);
@@ -25,17 +27,6 @@ app.use(
 );
 
 app.use(express.urlencoded({ extended: false }));
-
-export function log(message: string, source = "express") {
-  const formattedTime = new Date().toLocaleTimeString("en-US", {
-    hour: "numeric",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: true,
-  });
-
-  console.log(`${formattedTime} [${source}] ${message}`);
-}
 
 app.use((req, res, next) => {
   const start = Date.now();
