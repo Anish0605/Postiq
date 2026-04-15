@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import { db } from "../firebase";
 import { log } from "../logger";
+import { sendJobAlert } from "../alerts";
 import { scrapeLinkedIn } from "./linkedin";
 import { scrapeIndeed } from "./indeed";
 import { scrapeNaukri } from "./naukri";
@@ -21,6 +22,7 @@ export interface StoredJob extends ScrapedJob {
   createdAt: Date;
   updatedAt: Date;
   processed: boolean;
+  matchScore?: number;
 }
 
 export interface FirestoreWriteResult {
@@ -105,6 +107,9 @@ export async function saveJobsToFirestore(jobs: StoredJob[]): Promise<FirestoreW
           updatedAt: job.updatedAt,
           processed: false,
         });
+        if ((job.matchScore ?? 0) >= 80) {
+          await sendJobAlert(job);
+        }
         return "saved" as const;
       }
     })

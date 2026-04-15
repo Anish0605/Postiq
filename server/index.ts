@@ -4,8 +4,6 @@ import { serveStatic } from "./static";
 import { createServer } from "http";
 import "./firebase";     // initializes Firebase on startup
 import "./gemini";       // validates Gemini API key on startup
-import { aiRouter } from "./ai_router";
-import { sendTelegramMessage } from "./telegram";
 import { log } from "./logger";
 export { log };
 
@@ -86,23 +84,6 @@ app.use((req, res, next) => {
     },
     () => {
       log(`serving on port ${port}`);
-
-      // Startup test — Telegram
-      sendTelegramMessage("🔥 Postiq Test Alert Successful")
-        .then(() => console.log("✅ Telegram test sent"))
-        .catch((err) => console.error("❌ Telegram test failed:", err?.message ?? err));
-
-      // Startup test — verifies aiRouter + Gemini end-to-end
-      aiRouter("rephrase", "Rewrite this professionally: I am looking for job opportunities")
-        .then((output) => {
-          console.log("✅ aiRouter test passed:");
-          console.log("─────────────────────────────────");
-          console.log(output);
-          console.log("─────────────────────────────────");
-        })
-        .catch((err) => {
-          console.error("❌ aiRouter test failed:", err?.message ?? err);
-        });
     },
   );
 })();
