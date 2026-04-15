@@ -66,10 +66,22 @@ async function testFirebase() {
       name: "Anish",
       email: "test@test.com",
     });
-
-    console.log("Firebase Connected!");
-  } catch (error) {
-    console.error("Firebase test failed:", error);
+    console.log("✅ Firebase Connected!");
+  } catch (error: any) {
+    if (error?.code === 5) {
+      console.error(
+        "❌ Firebase NOT_FOUND error (code 5): Firestore database does not exist.\n" +
+        "   → Go to https://console.firebase.google.com → select your project → Firestore Database → Create Database.\n" +
+        "   → Make sure the project ID in your secret matches exactly."
+      );
+    } else if (error?.code === 7 || error?.message?.includes("PERMISSION_DENIED")) {
+      console.error(
+        "❌ Firebase PERMISSION_DENIED: The service account does not have Firestore access.\n" +
+        "   → In Firebase Console → Project Settings → Service Accounts, make sure the account has Editor or Firestore Admin role."
+      );
+    } else {
+      console.error("❌ Firebase test failed:", error?.message ?? error);
+    }
   }
 }
 

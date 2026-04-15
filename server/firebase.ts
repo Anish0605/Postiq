@@ -1,11 +1,37 @@
 import admin from "firebase-admin";
 
+function parsePrivateKey(key: string | undefined): string | undefined {
+  if (!key) return undefined;
+  // Handle case where key already has real newlines vs escaped \n
+  if (key.includes("\\n")) {
+    return key.replace(/\\n/g, "\n");
+  }
+  return key;
+}
+
+const projectId = process.env.FIREBASE_PROJECT_ID;
+const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
+const privateKey = parsePrivateKey(process.env.FIREBASE_PRIVATE_KEY);
+
+if (!projectId || !clientEmail || !privateKey) {
+  console.error(
+    "❌ Missing Firebase credentials. Check FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY in secrets.",
+    {
+      hasProjectId: !!projectId,
+      hasClientEmail: !!clientEmail,
+      hasPrivateKey: !!privateKey,
+    }
+  );
+} else {
+  console.log(`🔑 Firebase: connecting to project "${projectId}" as "${clientEmail}"`);
+}
+
 if (!admin.apps.length) {
   admin.initializeApp({
     credential: admin.credential.cert({
-      projectId: process.env.FIREBASE_PROJECT_ID,
-      clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-      privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
+      projectId,
+      clientEmail,
+      privateKey,
     }),
   });
 }
