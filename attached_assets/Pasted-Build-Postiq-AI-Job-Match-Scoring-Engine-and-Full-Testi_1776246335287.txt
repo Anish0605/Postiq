@@ -1,0 +1,172 @@
+Build Postiq AI Job Match Scoring Engine and Full Testing Environment.
+
+CONTEXT:
+Postiq is a career intelligence platform.
+We already have:
+- Firebase
+- Gemini API
+- Telegram Alerts
+- Job Scraper
+
+GOAL:
+Implement AI-powered job scoring system that compares candidate profile vs scraped jobs and sends Telegram alerts only for high matches.
+
+=========================================
+TASK 1 — CREATE MATCH SCORING FILE
+=========================================
+
+Create:
+server/jobMatcher.ts
+
+Implement function:
+
+export async function scoreJobMatch(candidateProfile, jobDescription)
+
+=========================================
+TASK 2 — GEMINI PROMPT
+=========================================
+
+Use Gemini to analyze compatibility.
+
+Prompt:
+
+You are an expert AI recruiting analyst.
+
+Analyze the compatibility between a candidate and a job posting.
+
+Evaluate ONLY these 5 categories:
+1. Skill Match (0-100)
+2. Experience Match (0-100)
+3. Role Alignment (0-100)
+4. Location Fit (0-100)
+5. Seniority Fit (0-100)
+
+Return ONLY valid JSON:
+
+{
+  "skillMatch": number,
+  "experienceMatch": number,
+  "roleAlignment": number,
+  "locationFit": number,
+  "seniorityFit": number,
+  "reason": "brief explanation"
+}
+
+Candidate Profile:
+{candidate_profile}
+
+Job Description:
+{job_description}
+
+=========================================
+TASK 3 — SCORE CALCULATION
+=========================================
+
+Calculate finalScore backend-side:
+
+finalScore =
+(skillMatch * 0.40) +
+(experienceMatch * 0.25) +
+(roleAlignment * 0.15) +
+(locationFit * 0.10) +
+(seniorityFit * 0.10)
+
+Round finalScore.
+
+=========================================
+TASK 4 — SCORE LABELS
+=========================================
+
+Return:
+
+90-100 = Excellent Match
+80-89 = High Match
+65-79 = Moderate Match
+Below 65 = Low Match
+
+=========================================
+TASK 5 — FIRESTORE UPDATE
+=========================================
+
+When scoring jobs:
+Update Firestore jobs collection:
+
+matchScore
+matchLabel
+matchReason
+scoredAt
+
+=========================================
+TASK 6 — TELEGRAM ALERT LOGIC
+=========================================
+
+If:
+finalScore >= 80
+
+Trigger:
+
+sendJobAlert(job)
+
+Telegram message format:
+
+🔥 High Match Opportunity Found!
+
+Title: {job.title}
+Company: {job.company}
+Location: {job.location}
+
+Match Score: {score}%
+Rating: {label}
+
+Why It Matches:
+{reason}
+
+Apply Here:
+{link}
+
+=========================================
+TASK 7 — TESTING API ENDPOINT
+=========================================
+
+Create temporary endpoint:
+
+POST /api/test-match-score
+
+This endpoint should:
+
+1. Use dummy candidate profile:
+"Frontend Developer with 3 years React/TypeScript/Next.js experience seeking remote startup roles."
+
+2. Use dummy job description:
+"Looking for Frontend Engineer with React and TypeScript experience."
+
+3. Run scoreJobMatch()
+
+4. Return JSON result.
+
+=========================================
+TASK 8 — TEST ALERT ENDPOINT
+=========================================
+
+Create temporary endpoint:
+
+POST /api/test-alert
+
+This should trigger:
+sendJobAlert() with dummy data.
+
+=========================================
+TASK 9 — SAFETY
+=========================================
+
+Ensure:
+- No Telegram messages sent on startup.
+- Alerts only trigger manually/test/high match.
+- All Gemini JSON parsing handled safely with try/catch.
+
+GOAL:
+I should be able to test:
+1. /api/test-match-score
+2. /api/test-alert
+
+before integrating fully into scraper pipeline.
