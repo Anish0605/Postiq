@@ -2,8 +2,9 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
-import "./firebase"; // initializes Firebase on startup
-import "./gemini";   // validates Gemini API key on startup
+import "./firebase";     // initializes Firebase on startup
+import "./gemini";       // validates Gemini API key on startup
+import "./ai_router";    // ensures AI router compiles on startup
 
 const app = express();
 const httpServer = createServer(app);
