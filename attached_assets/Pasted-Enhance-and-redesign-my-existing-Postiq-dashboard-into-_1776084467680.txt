@@ -1,0 +1,200 @@
+Enhance and redesign my existing Postiq dashboard into a premium, modern Professional Career Dashboard / Career OS platform.
+
+IMPORTANT:
+Use my official Postiq brand colors inspired by my uploaded logo.
+
+BRAND COLOR PALETTE:
+Primary Gradient:
+- Purple Top: #B33EF4
+- Violet Mid: #6C46E8
+- Blue Main: #2F73E8
+- Cyan Accent: #23C4F8
+
+DESIGN RULES:
+- Use subtle gradient accents across buttons, highlights, icons, and hover states.
+- Maintain professional SaaS aesthetic.
+- Clean, minimal, premium look.
+- Inspiration: Typegrow, Notion, Linear, Arc Browser, modern startup dashboards.
+- Rounded corners (xl/2xl).
+- Soft shadows.
+- Spacious padding/margins.
+- Smooth hover animations/transitions.
+- Gradient hover glows where appropriate.
+- Avoid overly flashy/neon design.
+- Maintain clean white/light professional dashboard aesthetic.
+
+----------------------------------------------------
+PRODUCT POSITIONING UPDATE
+----------------------------------------------------
+
+Transform Postiq from a LinkedIn-only tool into a broader:
+
+"Professional Career Dashboard"
+
+The platform should support:
+- LinkedIn
+- Indeed
+- Naukri
+- Wellfound
+- Future job board integrations
+
+This should feel like a Career Operating System / Career Copilot,
+NOT only a LinkedIn tool.
+
+----------------------------------------------------
+SIDEBAR STRUCTURE
+----------------------------------------------------
+
+Update sidebar to:
+
+OVERVIEW
+- Dashboard
+
+CONTENT STUDIO
+- Rephraser
+- Hook Generator
+- Formatter
+
+CAREER COPILOT
+- Opportunity Radar
+- Resume Match
+- Outreach Generator
+
+PREFERENCES
+- Settings
+
+Use clean modern sidebar with:
+- subtle hover effects
+- active tab highlight gradient
+- premium icon styling
+- professional spacing
+
+----------------------------------------------------
+DASHBOARD REDESIGN
+----------------------------------------------------
+
+Redesign homepage dashboard layout professionally.
+
+TOP HERO SECTION:
+Replace simple welcome text with:
+
+Large Welcome Header:
+"Welcome back, [User Name]"
+
+Subtext:
+"Track your career growth, opportunities, and content performance in one place."
+
+Below header add HERO CTA BUTTONS:
+
+1. Generate Content
+2. Scan Jobs
+3. Tailor Resume
+
+Buttons should:
+- Use Postiq gradient branding
+- Have hover lift/shadow effect
+- Modern rounded design
+- Feel premium and clickable
+
+----------------------------------------------------
+STATS CARDS SECTION
+----------------------------------------------------
+
+Balance dashboard stats between content + career metrics.
+
+Replace current stats with:
+
+1. Jobs Scanned
+2. Posts Generated
+3. High Matches
+4. Active Alerts
+
+Each stat card should:
+- Use subtle gradient icon backgrounds
+- Soft shadow
+- Rounded corners
+- Hover animation
+- Small positive/neutral trend badge
+
+----------------------------------------------------
+QUICK ACTIONS SECTION
+----------------------------------------------------
+
+Keep Quick Actions section.
+
+Include cards for:
+
+- Scan Opportunities
+- Tailor Resume
+- Write LinkedIn Post
+- Manage Alerts
+
+Each should:
+- Have premium hover animation
+- Lift slightly on hover
+- Glow/shadow accent
+- Rounded soft borders
+
+----------------------------------------------------
+RECENT ACTIVITY SECTION
+----------------------------------------------------
+
+Improve Recent Activity cards:
+
+- Reduce border harshness
+- Make softer card style
+- Use subtle separators
+- Rounded edges
+- Add modern timeline/feed feeling
+
+Example activity items:
+- Matched with Frontend Role at Stripe
+- Resume tailored for Vercel
+- LinkedIn post went viral
+- Alert settings updated
+
+----------------------------------------------------
+VISUAL ENHANCEMENTS
+----------------------------------------------------
+
+Improve overall premium feel:
+
+- Increase whitespace throughout dashboard.
+- Improve section spacing.
+- Better typography hierarchy.
+- Stronger headings.
+- Softer neutral backgrounds.
+- Premium card alignment/grid spacing.
+
+----------------------------------------------------
+MICRO INTERACTIONS
+----------------------------------------------------
+
+Add animations:
+
+- Card hover scale 1.02
+- Smooth transitions 200–300ms
+- Button hover glow
+- Sidebar hover slide/fade
+- Icon subtle animation if possible
+
+----------------------------------------------------
+RESPONSIVENESS
+----------------------------------------------------
+
+Ensure dashboard is:
+- Fully responsive
+- Tablet/mobile optimized
+- Sidebar collapses cleanly
+
+----------------------------------------------------
+IMPORTANT
+----------------------------------------------------
+
+Keep all current functionality intact.
+Only improve UI/UX/design/layout.
+Do NOT break backend logic.
+
+GOAL:
+Make Postiq feel like a polished startup SaaS dashboard suitable for launch,
+with premium branding matching my logo colors and positioned as a Professional Career Dashboard / Career OS.

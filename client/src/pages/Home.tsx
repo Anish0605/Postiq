@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
-import { Copy, Sparkles, Check, ArrowRight, Linkedin, Crown, Target, Briefcase, UserCircle, GraduationCap, X, ExternalLink, Zap } from "lucide-react";
+import { Copy, Sparkles, Check, ArrowRight, Linkedin, Crown, Target, Briefcase, UserCircle, GraduationCap, X, ExternalLink, Zap, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -118,7 +117,6 @@ export default function Home() {
   };
 
   const handlePostToLinkedIn = () => {
-    // Open LinkedIn compose window
     window.open('https://www.linkedin.com/feed/', '_blank');
     toast({
       description: "Opening LinkedIn. Don't forget to paste your copied text!",
@@ -130,7 +128,7 @@ export default function Home() {
       
       {/* Premium Banner (if not premium) */}
       {!isPremium && (
-        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-2.5 flex items-center justify-center gap-3 text-sm font-medium">
+        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-2.5 flex items-center justify-center gap-3 text-sm font-medium sticky top-0 z-10">
           <Crown className="w-4 h-4 text-yellow-300" />
           <span>You have {rewritesLeft} free {rewritesLeft === 1 ? 'rewrite' : 'rewrites'} remaining today.</span>
           <button 
@@ -142,39 +140,19 @@ export default function Home() {
         </div>
       )}
 
-      {/* Hero Header */}
-      <header className="pt-16 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full text-center flex flex-col items-center">
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm font-semibold border border-blue-500/20 mb-6"
-        >
-          <Linkedin className="w-4 h-4" />
-          <span>The #1 Writing Assistant for LinkedIn</span>
-        </motion.div>
-        <motion.h1 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4"
-        >
-          Write high-performing <br className="hidden md:block"/>
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">
-            LinkedIn posts in seconds.
-          </span>
-        </motion.h1>
-        <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="text-lg md:text-xl text-muted-foreground max-w-2xl"
-        >
-          Stop staring at a blank screen. Transform your rough thoughts into engaging, professional content optimized for the algorithm.
-        </motion.p>
-      </header>
-
       {/* Main App Layout */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pb-24">
+        
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold tracking-tight mb-2 flex items-center gap-3">
+            <RefreshCw className="w-8 h-8 text-blue-600" />
+            Content Rephraser
+          </h1>
+          <p className="text-muted-foreground text-lg">
+            Turn your rough thoughts into high-performing LinkedIn posts instantly.
+          </p>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           
           {/* Left Column: Input Panel */}
@@ -208,7 +186,7 @@ export default function Home() {
 
               {/* Text Input */}
               <div className="p-5 flex-1 flex flex-col gap-3">
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between items-center mb-1">
                   <label className="text-sm font-semibold text-foreground">
                     Your Draft
                   </label>
@@ -227,10 +205,9 @@ export default function Home() {
                 
                 <Textarea 
                   placeholder="Paste your rough notes or draft here..."
-                  className="min-h-[220px] resize-none border border-border/50 focus-visible:ring-1 focus-visible:ring-blue-500 p-4 text-base leading-relaxed bg-background/50 shadow-inner rounded-xl"
+                  className="min-h-[220px] resize-none border-border/50 focus-visible:ring-1 focus-visible:ring-blue-500 p-4 text-base leading-relaxed bg-background/50 rounded-xl"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  data-testid="input-textarea"
                 />
               </div>
 
@@ -342,7 +319,7 @@ export default function Home() {
                       {/* Watermark */}
                       <div className="mt-6 flex items-center gap-1.5 opacity-40 select-none">
                         <Sparkles className="w-3 h-3 text-blue-500" />
-                        <span className="text-[10px] font-semibold tracking-wider text-foreground">Generated by ReWrite Pro</span>
+                        <span className="text-[10px] font-semibold tracking-wider text-foreground">Generated by Postiq Pro</span>
                       </div>
                     </div>
                     
@@ -458,3 +435,5 @@ export default function Home() {
     </div>
   );
 }
+// Adding an import that wasn't used earlier to prevent missing icons
+
