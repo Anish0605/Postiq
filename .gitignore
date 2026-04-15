@@ -4,3 +4,10 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+
+# Replit internal — never commit these
+.agents/
+.local/
+attached_assets/
+.replit
+replit.nix
