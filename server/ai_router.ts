@@ -38,8 +38,15 @@ function resolveModel(taskType: string): { model: string; tier: string } {
   return { model: FLASH_MODEL, tier: "flash (default)" };
 }
 
+const FALLBACK_MODEL = "gemini-3-flash-preview";
+
 export async function aiRouter(taskType: string, prompt: string): Promise<string> {
   const { model, tier } = resolveModel(taskType);
   console.log(`🤖 aiRouter: task="${taskType}" → model=${model} (${tier})`);
-  return generateWithGemini(prompt, model);
+  try {
+    return await generateWithGemini(prompt, model);
+  } catch (err: any) {
+    console.warn(`⚠️  Model "${model}" failed (${err?.message ?? err}). Falling back to ${FALLBACK_MODEL}...`);
+    return generateWithGemini(prompt, FALLBACK_MODEL);
+  }
 }
