@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { db } from "../firebase";
 import { log } from "../logger";
 import { sendJobAlert } from "../alerts";
+import { scoreJobMatch, DUMMY_CANDIDATE_PROFILE } from "../jobMatcher";
 import { scrapeLinkedIn } from "./linkedin";
 import { scrapeIndeed } from "./indeed";
 import { scrapeNaukri } from "./naukri";
@@ -23,6 +24,8 @@ export interface StoredJob extends ScrapedJob {
   updatedAt: Date;
   processed: boolean;
   matchScore?: number;
+  matchLabel?: string;
+  matchReason?: string;
 }
 
 export interface FirestoreWriteResult {
@@ -84,6 +87,8 @@ export async function saveJobsToFirestore(jobs: StoredJob[]): Promise<FirestoreW
   let updated = 0;
   let failed = 0;
 
+  const candidateProfile = process.env.CANDIDATE_PROFILE ?? DUMMY_CANDIDATE_PROFILE;
+
   const saveResults = await Promise.allSettled(
     jobs.map(async (job) => {
       const docRef = collection.doc(job.jobId);
@@ -107,9 +112,31 @@ export async function saveJobsToFirestore(jobs: StoredJob[]): Promise<FirestoreW
           updatedAt: job.updatedAt,
           processed: false,
         });
-        if ((job.matchScore ?? 0) >= 80) {
-          await sendJobAlert(job);
+
+        try {
+          const jobDescription = `Job Title: ${job.title}\nCompany: ${job.company}\nLocation: ${job.location}\nSource: ${job.source}`;
+          const scoreResult = await scoreJobMatch(candidateProfile, jobDescription);
+
+          await docRef.update({
+            matchScore: scoreResult.finalScore,
+            matchLabel: scoreResult.label,
+            matchReason: scoreResult.reason,
+            scoredAt: new Date(),
+          });
+
+          if (scoreResult.finalScore >= 80) {
+            await sendJobAlert({
+              ...job,
+              matchScore: scoreResult.finalScore,
+              matchLabel: scoreResult.label,
+              matchReason: scoreResult.reason,
+            });
+          }
+        } catch (scoringErr) {
+          const errMsg = scoringErr instanceof Error ? scoringErr.message : String(scoringErr);
+          log(`Scoring failed for job ${job.jobId} (non-blocking): ${errMsg}`, "scraper");
         }
+
         return "saved" as const;
       }
     })

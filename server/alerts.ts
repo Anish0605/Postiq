@@ -8,6 +8,8 @@ export interface AlertJob {
   link: string;
   source: string;
   matchScore?: number;
+  matchLabel?: string;
+  matchReason?: string;
 }
 
 export async function sendJobAlert(job: AlertJob): Promise<void> {
@@ -15,15 +17,25 @@ export async function sendJobAlert(job: AlertJob): Promise<void> {
     return;
   }
 
-  const message = [
-    `🎯 New Job Match (Score: ${job.matchScore})`,
+  const lines: string[] = [
+    `🔥 High Match Opportunity Found!`,
     ``,
     `📌 ${job.title}`,
     `🏢 ${job.company}`,
     `📍 ${job.location}`,
-    `🔗 ${job.link}`,
     `📡 Source: ${job.source}`,
-  ].join("\n");
+    ``,
+    `🎯 Match Score: ${job.matchScore}%`,
+    `🏷️ Rating: ${job.matchLabel ?? "High Match"}`,
+  ];
+
+  if (job.matchReason) {
+    lines.push(``, `💡 Why It Matches:`, job.matchReason);
+  }
+
+  lines.push(``, `🔗 Apply Here: ${job.link}`);
+
+  const message = lines.join("\n");
 
   await sendTelegramMessage(message);
   log(`Job alert sent for: ${job.title} at ${job.company} (score: ${job.matchScore})`, "alerts");
