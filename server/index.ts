@@ -4,7 +4,7 @@ import { serveStatic } from "./static";
 import { createServer } from "http";
 import "./firebase";     // initializes Firebase on startup
 import "./gemini";       // validates Gemini API key on startup
-import "./ai_router";    // ensures AI router compiles on startup
+import { aiRouter } from "./ai_router";
 
 const app = express();
 const httpServer = createServer(app);
@@ -94,6 +94,18 @@ app.use((req, res, next) => {
     },
     () => {
       log(`serving on port ${port}`);
+
+      // Startup test — verifies aiRouter + Gemini end-to-end
+      aiRouter("rephrase", "Rewrite this professionally: I am looking for job opportunities")
+        .then((output) => {
+          console.log("✅ aiRouter test passed:");
+          console.log("─────────────────────────────────");
+          console.log(output);
+          console.log("─────────────────────────────────");
+        })
+        .catch((err) => {
+          console.error("❌ aiRouter test failed:", err?.message ?? err);
+        });
     },
   );
 })();

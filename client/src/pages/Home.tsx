@@ -431,9 +431,56 @@ export default function Home() {
           </div>
         )}
       </AnimatePresence>
-      
+
+      {/* Smart Routing Table */}
+      <div className="w-full max-w-2xl mx-auto mt-16 mb-10 px-4">
+        <h2 className="text-xl font-bold text-foreground mb-1">Smart AI Routing</h2>
+        <p className="text-sm text-muted-foreground mb-5">
+          Each feature is automatically routed to the best Gemini model for the job.
+        </p>
+        <div className="rounded-2xl border border-border overflow-hidden shadow-sm">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="bg-muted/50 border-b border-border">
+                <th className="text-left px-5 py-3 font-semibold text-foreground">Feature</th>
+                <th className="text-left px-5 py-3 font-semibold text-foreground">Model</th>
+                <th className="text-left px-5 py-3 font-semibold text-foreground">Tier</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { feature: "Rephraser",        model: "gemini-3.1-flash-lite-preview", tier: "Flash" },
+                { feature: "Hook Generator",   model: "gemini-3.1-flash-lite-preview", tier: "Flash" },
+                { feature: "Formatter",        model: "gemini-3.1-flash-lite-preview", tier: "Flash" },
+                { feature: "Telegram Alerts",  model: "gemini-3.1-flash-lite-preview", tier: "Flash" },
+                { feature: "Resume Match",     model: "gemini-3.1-pro-preview",        tier: "Pro"   },
+                { feature: "Job Matching",     model: "gemini-3.1-pro-preview",        tier: "Pro"   },
+                { feature: "Career Advice",    model: "gemini-3.1-pro-preview",        tier: "Pro"   },
+                { feature: "Resume Suggestions", model: "gemini-3.1-pro-preview",      tier: "Pro"   },
+              ].map(({ feature, model, tier }, i, arr) => (
+                <tr key={feature} className={`${i !== arr.length - 1 ? "border-b border-border" : ""} hover:bg-muted/30 transition-colors`}>
+                  <td className="px-5 py-3.5 font-medium text-foreground">{feature}</td>
+                  <td className="px-5 py-3.5 text-muted-foreground font-mono text-xs">{model}</td>
+                  <td className="px-5 py-3.5">
+                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold
+                      ${tier === "Flash"
+                        ? "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400"
+                        : "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400"}`}>
+                      {tier}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="px-5 py-3 bg-muted/30 border-t border-border text-xs text-muted-foreground flex items-center gap-2">
+            <Zap className="w-3.5 h-3.5 text-yellow-500 shrink-0" />
+            Fallback: <span className="font-mono">gemini-3-flash-preview</span> — used automatically if any model is unavailable.
+          </div>
+        </div>
+      </div>
+
     </div>
   );
 }
-// Adding an import that wasn't used earlier to prevent missing icons
 
