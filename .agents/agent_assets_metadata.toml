@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "xpmcNbBdPdXA3eiAQWt-P"
+uri = "file://PROJECT_DOCUMENTATION.md"
+type = "text"
+title = "Postiq — Full Developer Documentation"

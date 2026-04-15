@@ -1,0 +1,138 @@
+Create full developer documentation for my Postiq project so I can understand everything built so far.
+
+GOAL:
+I want beginner-friendly but professional documentation explaining the current architecture, features, backend flow, and implementation details of the entire project.
+
+IMPORTANT:
+Write documentation as if explaining to the founder/owner of the product (me), so it should be understandable even if I am not deeply technical.
+
+=========================================
+TASKS
+=========================================
+
+1. CREATE DOCUMENTATION FILE
+
+Create:
+PROJECT_DOCUMENTATION.md
+
+=========================================
+2. INCLUDE FULL PROJECT OVERVIEW
+=========================================
+
+Explain:
+- What Postiq currently is
+- Main purpose of the platform
+- Core user workflow
+
+=========================================
+3. DOCUMENT FULL TECH STACK
+=========================================
+
+Explain all technologies used and why:
+- React/Frontend
+- TypeScript Backend
+- Firebase Firestore
+- Gemini API
+- Telegram Bot
+- Scraper System
+- Any libraries/packages used
+
+=========================================
+4. DOCUMENT FILE/FOLDER STRUCTURE
+=========================================
+
+Explain what each major file/folder does:
+
+Example:
+- server/index.ts
+- server/routes.ts
+- server/firebase.ts
+- server/telegram.ts
+- server/gemini.ts
+- server/ai-router.ts
+- server/scrapers/
+- shared/schema.ts
+etc.
+
+Explain purpose of each file in beginner-friendly language.
+
+=========================================
+5. DOCUMENT CURRENT FEATURES BUILT
+=========================================
+
+Explain all completed features:
+- Firebase integration
+- Telegram alerts
+- Gemini AI routing
+- Job scraping engine
+- Dashboard/frontend features
+- Any API endpoints
+
+=========================================
+6. DOCUMENT BACKEND FLOW
+=========================================
+
+Explain how backend works step-by-step:
+
+Example:
+Frontend Request →
+API Route →
+Backend Logic →
+Firebase/Gemini →
+Response Returned
+
+=========================================
+7. DOCUMENT DATABASE STRUCTURE
+=========================================
+
+Explain Firestore collections currently used/planned:
+- users
+- jobs
+- alerts
+etc.
+
+Explain field meanings.
+
+=========================================
+8. DOCUMENT ENVIRONMENT VARIABLES / SECRETS
+=========================================
+
+Explain all required secrets:
+- FIREBASE_PROJECT_ID
+- FIREBASE_CLIENT_EMAIL
+- FIREBASE_PRIVATE_KEY
+- GEMINI_API_KEY
+- TELEGRAM_BOT_TOKEN
+- TELEGRAM_CHAT_ID
+
+Explain what each one is used for.
+
+=========================================
+9. DOCUMENT FUTURE ROADMAP SECTION
+=========================================
+
+Add section:
+"Recommended Next Development Steps"
+
+Include suggestions:
+- Improve scraper reliability
+- Add AI match scoring
+- Add resume tailoring
+- Add cron/scheduled scanning
+- Add user onboarding
+
+=========================================
+10. CREATE TESTING GUIDE
+=========================================
+
+Explain how I can manually test each current feature:
+- Test Firebase
+- Test Telegram
+- Test Gemini
+- Test Scraper
+- Test API routes
+
+=========================================
+GOAL:
+I want this documentation to help me fully understand my project before continuing development.
+Make it very detailed, organized, and beginner-friendly.
