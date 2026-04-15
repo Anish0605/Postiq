@@ -1,0 +1,182 @@
+Build a scalable backend job scraping engine for my Postiq platform.
+
+CONTEXT:
+Postiq is a career intelligence dashboard that helps users discover jobs, score matches, and receive Telegram alerts.
+Current stack:
+- Frontend: React/TypeScript
+- Backend: Node.js/Express/TypeScript
+- Database: Firebase Firestore
+- AI: Gemini API
+- Alerts: Telegram Bot
+
+GOAL:
+Implement a robust MVP job scraping system for public job listings across:
+1. LinkedIn Jobs
+2. Indeed
+3. Naukri
+
+IMPORTANT REQUIREMENTS:
+- DO NOT use Playwright/browser automation due to Replit environment limitations.
+- Use Axios/Cheerio or lightweight scraping methods only.
+- Build code production-style and modular.
+- Make scraper reusable/scalable for future additions.
+
+=========================================
+TASKS TO IMPLEMENT
+=========================================
+
+1. CREATE SCRAPER SERVICE FILES
+
+Create:
+server/scrapers/
+    linkedin.ts
+    indeed.ts
+    naukri.ts
+    index.ts
+
+Each scraper should:
+- Fetch public HTML from job search pages
+- Parse job cards cleanly
+- Return normalized JSON format
+
+Required output format:
+{
+  title: string,
+  company: string,
+  location: string,
+  link: string,
+  source: string
+}
+
+=========================================
+
+2. LINKEDIN SCRAPER
+
+Scrape from LinkedIn public jobs page:
+https://www.linkedin.com/jobs/search/?keywords=frontend%20developer
+
+Extract:
+- Job title
+- Company
+- Location
+- Link
+
+=========================================
+
+3. INDEED SCRAPER
+
+Scrape from Indeed public jobs:
+https://in.indeed.com/jobs?q=frontend+developer
+
+Extract:
+- Job title
+- Company
+- Location
+- Link
+
+=========================================
+
+4. NAUKRI SCRAPER
+
+Scrape from Naukri:
+https://www.naukri.com/frontend-developer-jobs
+
+Extract:
+- Job title
+- Company
+- Experience/location if available
+- Link
+
+=========================================
+
+5. MERGE SCRAPER FUNCTION
+
+In:
+server/scrapers/index.ts
+
+Create master function:
+
+export async function scrapeAllJobs()
+
+This should:
+- Run all scraper sources in parallel
+- Merge results into one array
+- Remove duplicates by job title/company/link
+- Return combined jobs array
+
+=========================================
+
+6. FIREBASE STORAGE
+
+After scraping:
+Store jobs in Firestore collection:
+
+jobs
+
+Document schema:
+{
+  title,
+  company,
+  location,
+  source,
+  link,
+  scrapedAt,
+  processed:false
+}
+
+Prevent duplicates before insert.
+
+=========================================
+
+7. API ENDPOINT
+
+Add backend route:
+
+GET /api/jobs/scan
+
+When triggered:
+- Run scrapeAllJobs()
+- Save jobs to Firestore
+- Return JSON response:
+{
+ success:true,
+ totalJobs:number,
+ jobs:[]
+}
+
+=========================================
+
+8. ERROR HANDLING
+
+Implement:
+- try/catch everywhere
+- graceful fallback if one scraper fails
+- logging for failed scraper source
+
+=========================================
+
+9. CODE QUALITY
+
+Keep code:
+- modular
+- clean
+- commented
+- scalable
+- TypeScript typed
+
+=========================================
+
+10. TESTING
+
+After implementation:
+Temporarily log:
+console.log(scraped jobs)
+
+Ensure endpoint works.
+
+FINAL GOAL:
+After completion I should be able to visit:
+
+/api/jobs/scan
+
+and scrape/store jobs from all 3 platforms into Firebase.
